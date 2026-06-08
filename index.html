@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrackRival — Finance Operations, Reimagined</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Custom cursor -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cursor-ring"  id="cursorRing"></div>
+  <div class="cursor-dot"   id="cursorDot"></div>
+
+  <canvas id="particles"></canvas>
+
+  <!-- Nav -->
+  <nav class="navbar">
+    <div class="nav-logo">TrackRival</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#workflows">Workflows</a></li>
+      <li><a href="#why-neoflo">Why Neoflo</a></li>
+      <li><a href="#vendors">Vendors</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <button class="btn-glow">Get Started</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+
+      <div class="hero-badge">AI + Human Managed Finance Operations</div>
+
+      <div class="marquee-wrapper">
+        <div class="marquee-track">
+          <span class="marquee-text">TrackRival&nbsp;✦&nbsp;</span>
+          <span class="marquee-text">TrackRival&nbsp;✦&nbsp;</span>
+          <span class="marquee-text">TrackRival&nbsp;✦&nbsp;</span>
+          <span class="marquee-text">TrackRival&nbsp;✦&nbsp;</span>
+        </div>
+      </div>
+
+      <div class="hero-sub">
+        <p class="tagline">We don't give you a tool — we own the outcome. P2P · O2C · R2R, fully managed.</p>
+        <div class="hero-btns">
+          <button class="btn-primary">Explore Workflows</button>
+          <button class="btn-outline">See How It Works</button>
+        </div>
+      </div>
+
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+  <!-- Stats strip -->
+  <div class="stats-strip">
+    <div class="stat"><span class="stat-num">3</span><span class="stat-label">Full Cycles Covered</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span class="stat-num">4 Wks</span><span class="stat-label">Go-Live Time</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span class="stat-num">90 Days</span><span class="stat-label">ROI Review</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Outcome Owned</span></div>
+  </div>
+
+  <!-- Workflow Cards -->
+  <section class="cards-section" id="workflows">
+    <h2 class="section-title">The Three <span class="highlight">Cash Cycles</span></h2>
+    <p class="section-sub">Click a cycle to explore Companies and Workflows in detail.</p>
+
+    <div class="cards-grid">
+
+      <div class="card card-1 cycle-card" data-cycle="p2p">
+        <div class="card-icon">🧾</div>
+        <h3>Procure to Pay <span class="cycle-tag">P2P</span></h3>
+        <p>AI OCR invoice capture, 3-way PO matching, agentic exception resolution, payment execution & scheduling.</p>
+        <ul class="card-list">
+          <li>Invoice Processing Automation</li>
+          <li>3-Way Matching & Exception Handling</li>
+          <li>Payment Execution & Scheduling</li>
+          <li>Vendor Self-Service Portal</li>
+        </ul>
+        <div class="card-expand-hint">Click to explore ↓</div>
+        <div class="card-glow"></div>
+      </div>
+
+      <div class="card card-2 cycle-card" data-cycle="o2c">
+        <div class="card-icon">💰</div>
+        <h3>Order to Cash <span class="cycle-tag">O2C</span></h3>
+        <p>From billing to collections — AI scores overdue invoices by risk, auto-sends reminders, handles deductions.</p>
+        <ul class="card-list">
+          <li>Cash Application</li>
+          <li>Billing & Invoice Generation</li>
+          <li>Collection Management & Dunning</li>
+          <li>Credit Risk & Dispute Management</li>
+        </ul>
+        <div class="card-expand-hint">Click to explore ↓</div>
+        <div class="card-glow"></div>
+      </div>
+
+      <div class="card card-3 cycle-card" data-cycle="r2r">
+        <div class="card-icon">📊</div>
+        <h3>Record to Report <span class="cycle-tag">R2R</span></h3>
+        <p>Bank reconciliation, financial close, spend analytics — books closed in days with full audit trails.</p>
+        <ul class="card-list">
+          <li>Bank Account Reconciliation</li>
+          <li>Financial Close Automation</li>
+          <li>Spend Analytics & Reporting</li>
+          <li>Audit Trail & SOX Compliance</li>
+        </ul>
+        <div class="card-expand-hint">Click to explore ↓</div>
+        <div class="card-glow"></div>
+      </div>
+
+      <div class="card card-4">
+        <div class="card-icon">🤖</div>
+        <h3>Done-For-You Service</h3>
+        <p>Neoflo is the operation, not a tool you operate. We own exceptions, edge cases, and judgment calls.</p>
+        <ul class="card-list">
+          <li>SLA-Backed Outcomes</li>
+          <li>Usage / Outcome-Based Pricing</li>
+          <li>SOC 2 Type II + ISO 27001</li>
+          <li>VPC Deployment Available</li>
+        </ul>
+        <div class="card-glow"></div>
+      </div>
+
+    </div>
+
+    <!-- Expandable Cycle Explorer Panel -->
+    <div id="cycle-panel" class="cycle-panel hidden">
+      <div class="cycle-panel-header">
+        <div class="cycle-panel-title">
+          <span id="panel-icon"></span>
+          <span id="panel-title"></span>
+        </div>
+        <button class="panel-close" id="panel-close">✕ Close</button>
+      </div>
+
+      <div class="cycle-tabs">
+        <button class="cycle-tab active" data-tab="companies">🏢 Companies</button>
+        <button class="cycle-tab" data-tab="workflow">⚙️ Workflows</button>
+      </div>
+
+      <div id="tab-companies" class="tab-content active">
+        <p class="tab-desc">Select a company to see which workflows they cover in this cycle.</p>
+        <div class="accordion-table" id="companies-accordion"></div>
+      </div>
+
+      <div id="tab-workflow" class="tab-content">
+        <p class="tab-desc">Select a workflow to see all companies that support it and its detailed breakdown.</p>
+        <div class="accordion-table" id="workflow-accordion"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Why Neoflo section -->
+  <section class="discover-section" id="why-neoflo">
+    <div class="discover-left">
+      <h2 class="section-title">We Own the <span class="highlight">Outcome.</span></h2>
+      <p>Other platforms give your team a tool and leave the messy 20% to you. Neoflo owns the whole process — including exceptions, mismatches, and disputes — and only gets paid when the outcome lands.</p>
+      <ul class="feature-list">
+        <li><span class="check">✦</span> Exception ownership end-to-end</li>
+        <li><span class="check">✦</span> Pilot design in 1 week · Go-live in 4 weeks</li>
+        <li><span class="check">✦</span> Full P2P + O2C + R2R breadth</li>
+        <li><span class="check">✦</span> Rails-agnostic, geography-agnostic</li>
+        <li><span class="check">✦</span> SOC 2 Type II · ISO 27001 · GDPR/CCPA</li>
+      </ul>
+      <button class="btn-primary">Talk to Neoflo</button>
+    </div>
+    <div class="discover-right">
+      <div class="glowing-box">
+        <div class="glowing-box-inner">
+          <div class="question-anim">
+            <span class="q-word">P2P</span>
+            <span class="q-word">O2C</span>
+            <span class="q-word">R2R</span>
+            <span class="q-word">SLA</span>
+            <span class="q-word">AI</span>
+          </div>
+          <p class="glowing-box-text">One managed service. Your entire cash cycle.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Competitive edge strip -->
+  <section class="edge-section">
+    <h2 class="section-title" style="text-align:center; margin-bottom: 1rem;">Where <span class="highlight">Neoflo Wins</span></h2>
+    <p class="section-sub" style="text-align:center; margin-bottom: 3rem;">Neoflo vs. Ramp, Peakflo, and the rest — a different game entirely.</p>
+    <div class="edge-grid">
+      <div class="edge-card">
+        <div class="edge-icon">⚡</div>
+        <h4>Agents You Run vs. Operation We Run</h4>
+        <p>Ramp gives teams AI agents. Neoflo removes the need to staff or manage them at all. We own the output.</p>
+      </div>
+      <div class="edge-card">
+        <div class="edge-icon">🌏</div>
+        <h4>Non-US Depth</h4>
+        <p>Ramp is overwhelmingly US-centric. Neoflo's geographic wedge — India, SEA, cross-border mid-market — is open ground.</p>
+      </div>
+      <div class="edge-card">
+        <div class="edge-icon">🔄</div>
+        <h4>Full Cash Cycle</h4>
+        <p>Neoflo spans P2P + O2C + R2R. Competitors cover parts. We cover the whole cycle as a managed outcome.</p>
+      </div>
+      <div class="edge-card">
+        <div class="edge-icon">🛡️</div>
+        <h4>Non-Card Payables</h4>
+        <p>Card-led platforms deprioritize complex vendor payables, AR/collections, and close work. That's exactly where Neoflo wins.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Competitor Analysis -->
+  <section class="rival-section" id="analysis">
+    <h2 class="section-title" style="text-align:center">Competitor <span class="highlight">Analysis</span></h2>
+    <p class="section-sub" style="text-align:center;margin-bottom:2.5rem">How TrackRival compares across the fintech landscape</p>
+
+    <!-- Chart type tabs -->
+    <div class="chart-tab-row">
+      <button class="chart-tab-btn active" data-chart="radar">🕸️ Capability Radar</button>
+      <button class="chart-tab-btn" data-chart="bar">📊 Workflow Coverage</button>
+      <button class="chart-tab-btn" data-chart="bubble">🔵 Market Position</button>
+    </div>
+
+    <!-- Chart panels -->
+    <div class="chart-stage">
+
+      <div class="chart-panel active" id="panel-radar">
+        <div class="chart-legend-row" id="radar-legend"></div>
+        <div class="chart-box">
+          <canvas id="radarChart"></canvas>
+        </div>
+        <p class="chart-note">Scores based on PDF competitive briefs. Neoflo rated highest on managed service & exception ownership.</p>
+      </div>
+
+      <div class="chart-panel" id="panel-bar">
+        <div class="chart-box chart-box--wide">
+          <canvas id="barChart"></canvas>
+        </div>
+        <p class="chart-note">Total workflow appearances across P2P, O2C, and R2R cycles. Stacked by cycle.</p>
+      </div>
+
+      <div class="chart-panel" id="panel-bubble">
+        <div class="chart-box chart-box--wide">
+          <canvas id="bubbleChart"></canvas>
+        </div>
+        <p class="chart-note">X = Managed-service level · Y = Workflow breadth · Bubble size = Market scale</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Vendor section -->
+  <section class="vendor-section" id="vendors">
+    <div class="vendor-inner">
+      <h2 class="section-title">For <span class="highlight">Vendors & Partners</span></h2>
+      <p class="section-sub" style="max-width: 600px; margin: .8rem auto 3rem;">Everything you need to onboard, manage clients, and grow your book of business on the Neoflo FinOps platform.</p>
+
+      <div class="vendor-grid">
+        <div class="vendor-item">
+          <span class="vendor-num">01</span>
+          <h4>Onboarding & Setup</h4>
+          <p>Connect AWS / Azure / GCP, configure IAM roles, see your first cost report within hours.</p>
+        </div>
+        <div class="vendor-item">
+          <span class="vendor-num">02</span>
+          <h4>Client Management</h4>
+          <p>Separate workspaces per client, white-label dashboards, role-based access controls.</p>
+        </div>
+        <div class="vendor-item">
+          <span class="vendor-num">03</span>
+          <h4>Billing & Commercial</h4>
+          <p>Reseller margin tracking, usage-based invoicing, co-sell and referral programs.</p>
+        </div>
+        <div class="vendor-item">
+          <span class="vendor-num">04</span>
+          <h4>Reporting & Visibility</h4>
+          <p>Custom KPI dashboards, PDF/Excel exports, automated scheduled reports for stakeholders.</p>
+        </div>
+        <div class="vendor-item">
+          <span class="vendor-num">05</span>
+          <h4>Cost Optimization</h4>
+          <p>Rightsizing recommendations, idle resource detection, anomaly alerts before overspend occurs.</p>
+        </div>
+        <div class="vendor-item">
+          <span class="vendor-num">06</span>
+          <h4>Support & Security</h4>
+          <p>Dedicated partner success manager, SOC 2 / ISO 27001 certified, full client data isolation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <div class="cta-inner">
+      <h2>Ready to Let Neoflo <span class="highlight">Run It?</span></h2>
+      <p>Pilot design in 1 week. Go-live in 4 weeks. ROI review in 90 days.</p>
+      <div class="email-form">
+        <input type="email" placeholder="Enter your work email..." class="email-input" />
+        <button class="btn-glow">Start Your Pilot</button>
+      </div>
+      <p class="cta-fine">SOC 2 Type II · ISO 27001 · GDPR/CCPA · VPC Deployment Available</p>
+    </div>
+    <div class="cta-orb cta-orb-1"></div>
+    <div class="cta-orb cta-orb-2"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-logo">TrackRival</div>
+    <p class="footer-copy">© 2026 TrackRival · P2P · O2C · R2R · Done For You.</p>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Vendors</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+
+  <!-- Floating workflow tooltip -->
+  <div id="wf-tooltip" class="wf-tooltip hidden">
+    <div class="wf-tooltip-title" id="wf-tooltip-title"></div>
+    <div class="wf-tooltip-body" id="wf-tooltip-body"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
